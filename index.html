@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Análisis Financiero</title>
+  <meta name="description" content="Dashboard compacto de análisis financiero basado en estado de resultados.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="logo_solo.png">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Análisis Financiero</h1>
+      <p>Prueba en base al Reporte de Estados Financieros</p>
+    </header>
+
+    <!-- Visor de Base de Datos -->
+    <section class="card" id="visor">
+      <h2>📋 Visor de Datos (Estado de Resultados)</h2>
+      <p style="margin-bottom: 1rem; color: var(--text-light); font-size: 0.9rem;">Información extraída del archivo proporcionado. Expresada en pesos colombianos.</p>
+      <div class="table-container">
+        <table id="dataTable">
+          <thead>
+            <tr id="tableHead"></tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- Renderizado dinámico -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="analysis-grid">
+      <!-- 1. Rentabilidad -->
+      <section class="card">
+        <h2>📈 1. Rentabilidad</h2>
+        <div class="alert-info">
+          Se analiza principalmente con el Estado de Resultados para entender qué tan bien genera ganancias.
+        </div>
+        
+        <div style="margin-top: 1.5rem;">
+          <div class="metric-group">
+            <div class="metric-title">Margen Bruto (Consolidado)</div>
+            <div class="metric-value" id="val-margen-bruto">...</div>
+            <div class="metric-bar-bg">
+              <div class="metric-bar-fill" id="bar-margen-bruto" style="width: 0%"></div>
+            </div>
+            <p style="font-size: 0.85rem; margin-top: 0.25rem;">Porcentaje de ingresos después de costos directos.</p>
+          </div>
+
+          <div class="metric-group">
+            <div class="metric-title">Margen Operativo (Consolidado)</div>
+            <div class="metric-value" id="val-margen-operativo">...</div>
+            <div class="metric-bar-bg">
+              <div class="metric-bar-fill" id="bar-margen-operativo" style="width: 0%; background-color: #ef4444;"></div>
+            </div>
+            <p style="font-size: 0.85rem; margin-top: 0.25rem;">Nivel de eficiencia en los gastos operativos.</p>
+          </div>
+        </div>
+
+        <div class="conclusion">
+          <strong>Conclusión Técnica:</strong>
+          <p>La empresa cuenta con un margen bruto aceptable, cubriendo positivamente los costos de ventas. Sin embargo, el esfuerzo se diluye en los <em>Gastos Personales</em> y <em>Generales</em>, reduciendo el margen operativo a menos del 2%.</p>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="rentabilidadChart"></canvas>
+        </div>
+      </section>
+
+      <!-- 2. Estructura de Costos -->
+      <section class="card">
+        <h2>📊 2. Estructura de Costos</h2>
+        <div class="alert-info">
+          Analizado desde el Estado de Resultados para entender la dependencia y distribución de gastos.
+        </div>
+        
+        <div class="conclusion" style="border-top: none;">
+          <strong>Conclusión Técnica:</strong>
+          <p>Un alto porcentaje de los ingresos en el consolidado (aproximadamente un <strong>70.2%</strong>) se destina al <em>Costo de Ventas</em>, que es directamente variable.</p>
+          <p>La carga operativa y de gastos representa cerca de un <strong>27.8%</strong>, distribuida fuertemente en <em>Gastos Personales</em> y <em>Generales</em>. Esta alta dependencia en los gastos estructurales aprieta drásticamente los márgenes finales, mermando sustancialmente las ganancias.</p>
+        </div>
+      </section>
+
+      <!-- 3. Desempeño Operativo -->
+      <section class="card">
+        <h2>🏢 3. Desempeño Operativo</h2>
+        <div class="alert-info">
+          Se visualiza qué centros de costo o sedes son eficientes y cuáles operan a pérdidas.
+        </div>
+        
+        <div class="conclusion" style="border-top: none;">
+          <strong>Conclusión Técnica:</strong>
+          <p>- <strong>Principal:</strong> Presentó utilidades operativas negativas (<strong>-18.6 millones COP</strong>). Pese a generar el más alto nivel de ingresos, esto indica ineficiencias internas graves, como un gasto desproporcionado comparado con su contribución neta a las ventas.</p>
+          <p>- <strong>Express:</strong> Mantiene una estructura más controlada operativamente (utilidad de <strong>31.7 millones COP</strong>).</p>
+          <p>- <strong>ADMON:</strong> Aporta significativamente al consolidado de ganancias a pesar de incluir altas recargas financieras y administrativas.</p>
+        </div>
+      </section>
+
+      <!-- 4. Toma de Decisiones -->
+      <section class="card">
+        <h2>🧭 4. Toma de Decisiones</h2>
+        <div class="alert-info">
+          Estrategias para invertir, expandirse o reducir los costos internos en base a los resultados.
+        </div>
+        
+        <div class="conclusion" style="border-top: none;">
+          <strong>Conclusión Técnica:</strong>
+          <p><strong>1. Reducción de Costos (Urgente):</strong> Es una necesidad inminente para la sede <em>Principal</em>. Reestructurar la base de sus gastos operativos, generales y de personal debe ser la misión para corregir el margen de operación negativo de este centro.</p>
+          <p><strong>2. Invertir / Expandirse (Pausa Temporal):</strong> No es el escenario ideal en el momento preciso para abrir nuevas sedes con el mismo formato físico. Se recomienda solidificar primero la eficiencia financiera de los departamentos actuales. Si se decanta por inversión, debería ser enfocada a infraestructura tecnológica para optimizar los propios costos directos.</p>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <p>Hecho por Angel Torrado - UFPS Analitica de Datos</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
